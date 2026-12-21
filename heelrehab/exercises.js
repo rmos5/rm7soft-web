@@ -1,75 +1,77 @@
-// The original GIFs play once, each for 12 seconds. Restart only on request
-// or when a new demonstrator is selected. Keep a still frame for reduced motion.
+import { drawExercise } from "./figures.js";
+
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const picker = document.querySelector(".workout fieldset");
+const halfRep = 2000;
+const repetitions = 3;
 
 function demonstration(panel) {
-    const image = panel.querySelector("img");
+    const exercise = Number(panel.dataset.exercise);
+    const canvas = panel.querySelector("canvas");
     const button = panel.querySelector("button");
     const icon = button.querySelector("path");
-    const still = document.createElement("canvas");
-    still.setAttribute("aria-hidden", "true");
-    panel.prepend(still);
-    let timer;
+    const title = canvas.getAttribute("aria-label");
+    let person = picker.querySelector(":checked").value;
+    let timer = null;
+    let elapsed = 0;
+    let previous;
+    let pendingPreview = true;
     let visible = false;
 
     function stop() {
-        clearTimeout(timer);
+        pendingPreview = false;
+        clearInterval(timer);
         timer = null;
-        image.hidden = true;
-        still.hidden = false;
         icon.setAttribute("d", "M7 4v16l13-8z");
-        button.setAttribute("aria-label", "Play " + image.alt);
+        button.setAttribute("aria-label", "Play " + title);
+        drawExercise(canvas, exercise, person, 0);
+    }
+
+    function tick() {
+        const now = performance.now();
+        // A suspended tab or a slow frame must not skip whole repetitions.
+        if (!document.hidden) elapsed += Math.min(150, now - previous);
+        previous = now;
+        if (elapsed >= repetitions * 2 * halfRep) {
+            stop();
+            return;
+        }
+        const amount = (1 - Math.cos(Math.PI * elapsed / halfRep)) / 2;
+        drawExercise(canvas, exercise, person, amount);
     }
 
     function play() {
-        clearTimeout(timer);
-        image.src = image.src;
-        image.hidden = false;
-        still.hidden = true;
+        pendingPreview = false;
+        elapsed = 0;
+        previous = performance.now();
         icon.setAttribute("d", "M5 5h14v14H5z");
-        button.setAttribute("aria-label", "Stop " + image.alt);
-        timer = setTimeout(stop, 12000);
+        button.setAttribute("aria-label", "Stop " + title);
+        timer = setInterval(tick, 1000 / 30);
     }
 
-    function display() {
-        still.width = image.naturalWidth;
-        still.height = image.naturalHeight;
-        still.getContext("2d").drawImage(image, 0, 0);
-        button.hidden = false;
-        stop();
-        if (visible && !reducedMotion.matches) play();
-    }
-
-    function select(person) {
-        clearTimeout(timer);
-        button.hidden = true;
-        image.hidden = true;
-        image.addEventListener("load", display, { once: true });
-        image.src = "media/" + person + "-" + panel.dataset.exercise + ".gif";
+    function preview() {
+        if (visible && pendingPreview && !reducedMotion.matches) play();
     }
 
     panel.addEventListener("click", () => {
-        if (button.hidden) return;
-        if (timer) stop();
-        else play();
+        if (timer === null) play();
+        else stop();
     });
     reducedMotion.addEventListener("change", stop);
-    image.hidden = true;
-    if (image.complete && image.naturalWidth) display();
-    else image.addEventListener("load", display, { once: true });
-
-    const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-            visible = true;
-            if (!button.hidden && !reducedMotion.matches) play();
-            observer.disconnect();
-        }
+    picker.addEventListener("change", event => {
+        person = event.target.value;
+        stop();
+        pendingPreview = true;
+        preview();
+    });
+    drawExercise(canvas, exercise, person, 0);
+    button.hidden = false;
+    const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.4;
+        preview();
     }, { threshold: 0.4 });
     observer.observe(panel);
-    return select;
 }
 
-const previews = Array.from(document.querySelectorAll(".demo"), demonstration);
-picker.addEventListener("change", event => previews.forEach(select => select(event.target.value)));
+document.querySelectorAll(".demo").forEach(demonstration);
 picker.hidden = false;

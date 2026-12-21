@@ -73,10 +73,14 @@ legend { float: left; line-height: 56px; padding: 0; margin-right: 16px; font-si
     border-radius: 20px;
     display: grid;
     place-items: center;
+    grid-template-columns: minmax(0, 1fr);
     height: 260px;
     background: var(--mist);
 }
 .demo:has(button:not([hidden])) { cursor: pointer; }
+.demo canvas, .demo noscript img { grid-area: 1 / 1; }
+.demo noscript:has(img) { display: contents; }
+.demo:not([data-exercise="1"]) canvas { max-width: calc(100% - 104px); }
 .demo img, .demo canvas { width: 84%; height: 222px; object-fit: contain; }
 .demo .number { position: absolute; top: 14px; left: 18px; color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
 .demo button {
