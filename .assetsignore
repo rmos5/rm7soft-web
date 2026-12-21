@@ -9,3 +9,6 @@ node_modules
 README.md
 wrangler.jsonc
 _headers
+framework/*.md
+framework/*.pdf
+framework-guide.pdf

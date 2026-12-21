@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Framework | rm7soft</title>
-    <meta name="description" content="Reusable .NET and MAUI building blocks for app state, editing, navigation, themes, and storage. Download the full rm7soft framework guide.">
+    <meta name="description" content="Explore five .NET 10 libraries, two MAUI starter templates and automated test coverage for Android and Windows apps. Request the framework guide by email.">
     <link rel="icon" type="image/svg+xml" href="../assets/rm7soft-code-mark.svg">
     <link rel="stylesheet" href="../assets/styles.css?v=20261221-heelrehab">
+    <link rel="stylesheet" href="framework.css?v=449aa9a">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -23,35 +24,90 @@
             </div>
         </nav>
     </header>
-    <main id="main">
-        <section class="section framework-page" aria-labelledby="framework-title">
-            <div class="section-heading">
-                <p class="eyebrow">For developers &middot; .NET 10</p>
-                <h1 id="framework-title">rm7soft framework</h1>
-                <p>Use rm7soft.Maui.Framework to add editing, navigation, dialogs, themes, and saved state to your .NET MAUI app.</p>
+    <main id="main" class="section framework-page">
+        <header class="section-heading">
+            <p class="eyebrow">.NET 10 &middot; Android &amp; Windows</p>
+            <h1>rm7soft framework</h1>
+            <p class="lede">Build a .NET MAUI app from a starter template or add editing, navigation and session recovery to an existing project.</p>
+            <div class="actions">
+                <a class="button primary" href="mailto:support@rm7soft.com?subject=rm7soft%20framework%20guide%20request&amp;body=Hello%20rm7soft%2C%0D%0A%0D%0APlease%20send%20me%20the%20rm7soft%20framework%20guide.%0D%0A%0D%0AThank%20you.">Request the guide by email</a>
+                <a class="button secondary" href="#coverage">View test coverage</a>
             </div>
-            <div class="feature-grid">
+            <p class="release-note">The packages are private. For access, contact <a href="mailto:support@rm7soft.com?subject=rm7soft%20framework%20package%20access">support@rm7soft.com</a>.</p>
+        </header>
+
+        <section aria-labelledby="core">
+            <h2 id="core">Core libraries</h2>
+            <div class="info-grid">
                 <article class="feature-card">
-                    <h3>App essentials</h3>
-                    <p>Commands, validation, undo/redo, localization, and session state. Plain .NET, separate from the UI.</p>
+                    <h3>App logic and editing</h3>
+                    <p>Validate input, undo or redo edits and restore workspace selections. Define feature limits, translate messages and save settings in plain .NET.</p>
                     <p class="package-name">rm7soft.App</p>
                 </article>
                 <article class="feature-card">
-                    <h3>A shared UI toolkit</h3>
-                    <p>MAUI controls, dialogs, navigation, themes, and workspaces for Android and Windows.</p>
+                    <h3>MAUI controls and navigation</h3>
+                    <p>Guide first-time users through startup. Give each window its own navigation and dialogs, with shared themes, keyboard controls and an About page.</p>
                     <p class="package-name">rm7soft.Maui</p>
                 </article>
+            </div>
+            <p class="release-note">The App library uses the separate rm7soft.ChangeTracking package to track edits to properties and collections.</p>
+        </section>
+
+        <section aria-labelledby="integrations">
+            <h2 id="integrations">Optional integrations</h2>
+            <div class="feature-grid">
                 <article class="feature-card">
-                    <h3>Remember app state</h3>
-                    <p>An optional SQLite adapter saves app-state documents with transactional updates.</p>
+                    <h3>SQLite storage</h3>
+                    <p>Save settings and session data in local SQLite transactions. Update individual preferences without overwriting other changes.</p>
                     <p class="package-name">rm7soft.Storage.Sqlite</p>
                 </article>
+                <article class="feature-card">
+                    <h3>Google Play purchases</h3>
+                    <p>Unlock features on Android with a single, permanent purchase. Cache ownership for offline use and refresh it through Google Play.</p>
+                    <p class="package-name">rm7soft.Maui.GooglePlay</p>
+                </article>
+                <article class="feature-card">
+                    <h3>AdMob banners</h3>
+                    <p>Show banners on Android when Google's consent checks allow ads. Offer privacy options in Settings when required.</p>
+                    <p class="package-name">rm7soft.Maui.AdMob</p>
+                </article>
             </div>
-            <p class="release-note">The packages are hosted privately. Get in touch about access. The app template is still being revised.</p>
-            <div class="actions">
-                <a class="button primary" href="framework-guide.md" download>Download framework guide</a>
-                <a class="button secondary" href="mailto:support@rm7soft.com?subject=rm7soft%20framework">Ask about the framework</a>
+        </section>
+
+        <section aria-labelledby="templates">
+            <h2 id="templates">Starter templates</h2>
+            <p>Both templates in <strong>rm7soft.Maui.Templates</strong> include themes, language selection, settings and session recovery. Both support Windows 10 build 17763 or later.</p>
+            <div class="info-grid">
+                <article class="feature-card">
+                    <h3>General MAUI app</h3>
+                    <p>Start with Home and Settings. Add a sliding workspace to browse items and edit their details side by side.</p>
+                    <p class="package-name">rm7soft-maui &middot; Android API 23+</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Timer app</h3>
+                    <p>Play a bundled plan with media and controls for portrait and landscape. On Android, add home screen shortcuts and playback controls in notifications.</p>
+                    <p class="package-name">rm7soft-timer &middot; Android API 24+</p>
+                </article>
             </div>
+        </section>
+
+        <section aria-labelledby="coverage">
+            <h2 id="coverage">Automated test coverage</h2>
+            <p>All <strong>747 tests</strong> passed across six .NET 10 suites on <time datetime="2026-12-21">21 December 2026</time>. None were skipped.</p>
+            <table aria-labelledby="coverage">
+                <thead>
+                    <tr><th scope="col">Suite</th><th scope="col">What it checks</th><th scope="col">Passed</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">App</th><td>Edit history, settings, feature limits and session recovery</td><td>274</td></tr>
+                    <tr><th scope="row">MAUI</th><td>Startup, navigation, dialogs, keyboard input, themes and ad consent</td><td>310</td></tr>
+                    <tr><th scope="row">SQLite</th><td>State storage, concurrent updates and transaction rollback</td><td>15</td></tr>
+                    <tr><th scope="row">Google Play</th><td>Purchase flow, cached ownership and feature access</td><td>20</td></tr>
+                    <tr><th scope="row">Templates</th><td>Settings, logs, session restoration and timer configuration</td><td>50</td></tr>
+                    <tr><th scope="row">Architecture</th><td>Package dependencies, public APIs and shared resource contracts</td><td>78</td></tr>
+                </tbody>
+            </table>
+            <p class="release-note">These tests run without a device. Native rendering, live purchases and ad delivery require separate checks.</p>
         </section>
     </main>
     <footer class="site-footer">

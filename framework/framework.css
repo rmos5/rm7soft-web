@@ -1,0 +1,22 @@
+.framework-page > section { margin-top: clamp(44px, 6vw, 72px); }
+.framework-page h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.framework-page section > p { max-width: 760px; margin-top: 16px; color: var(--muted); }
+.framework-page .lede { max-width: 690px; }
+.framework-page .info-grid, .framework-page .feature-grid { margin-top: 22px; }
+.framework-page .feature-card { display: flex; flex-direction: column; }
+.framework-page .package-name { margin-top: auto; padding-top: 18px; }
+.framework-page .release-note a { color: var(--teal-dark); }
+.framework-page strong { color: var(--ink); overflow-wrap: anywhere; }
+.framework-page table { width: 100%; margin-top: 20px; border-collapse: collapse; text-align: left; }
+.framework-page th, .framework-page td { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.framework-page thead { color: var(--teal-dark); background: var(--surface); }
+.framework-page td { color: var(--muted); }
+.framework-page tr > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.framework-page td:last-child { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 640px) {
+    .framework-page table { font-size: .88rem; line-height: 1.5; }
+    .framework-page th, .framework-page td { padding: 12px 6px; vertical-align: top; }
+    .framework-page tr > :first-child { padding-left: 0; }
+    .framework-page tr > :last-child { padding-right: 0; }
+}

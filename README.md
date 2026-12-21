@@ -9,7 +9,7 @@ Static website for `rm7soft.com`.
 - `support.html` - rm7soft support page
 - `terms.html` - rm7soft terms of use
 - `heelrehab/` - HeelRehab exercise guide, demonstration and privacy policy
-- `framework/` - framework overview and downloadable guide
+- `framework/` - framework libraries, starter templates and test coverage
 - `assets/` - shared images and CSS
 
 ## Deployment
@@ -28,10 +28,13 @@ existing addresses. Keep the shared advertising file at https://rm7soft.com/app-
 
 ## Framework
 
-The home page introduces the framework and links to the full guide at
-https://rm7soft.com/framework/framework-guide.md. Refresh that copy when the
-source guide changes. Its documentation links refer to the framework repository.
-Check package availability against the framework documentation before publishing.
+The homepage and https://rm7soft.com/framework/ open a prefilled email request
+to support@rm7soft.com. The team sends the guide manually. Keep all copies of
+the guide outside the website and its deployment artifacts.
+
+The test table describes six .NET 10 suites from framework revision a5eab35.
+Refresh the date and counts together after a complete run. Device checks and
+live Google services require separate verification.
 
 ## Website design
 
