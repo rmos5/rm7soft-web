@@ -1,76 +1,58 @@
-import { drawExercise } from "./figures.js";
-
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const picker = document.querySelector(".workout fieldset");
-const halfRep = 2000;
-const repetitions = 3;
+
+// Keep the original file in memory. A fresh data URL for each play restarts
+// the browser's GIF decoder without another network request.
+function dataURL(blob) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+    });
+}
 
 function demonstration(panel) {
-    const exercise = Number(panel.dataset.exercise);
-    const canvas = panel.querySelector("canvas");
-    const button = panel.querySelector("button");
-    const icon = button.querySelector("path");
-    const title = canvas.getAttribute("aria-label");
-    let person = picker.querySelector(":checked").value;
-    let timer = null;
-    let elapsed = 0;
-    let previous;
-    let pendingPreview = true;
-    let visible = false;
+    const image = panel.querySelector("img");
+    let request;
+    let animation;
+    let replay = 0;
 
-    function stop() {
-        pendingPreview = false;
-        clearInterval(timer);
-        timer = null;
-        icon.setAttribute("d", "M7 4v16l13-8z");
-        button.setAttribute("aria-label", "Play " + title);
-        drawExercise(canvas, exercise, person, 0);
-    }
-
-    function tick() {
-        const now = performance.now();
-        // A suspended tab or a slow frame must not skip whole repetitions.
-        if (!document.hidden) elapsed += Math.min(150, now - previous);
-        previous = now;
-        if (elapsed >= repetitions * 2 * halfRep) {
-            stop();
-            return;
+    async function select(person) {
+        request?.abort();
+        request = new AbortController();
+        const { signal } = request;
+        const url = `media/${person}-${panel.dataset.exercise}.gif`;
+        panel.disabled = true;
+        try {
+            const response = await fetch(url, { signal });
+            if (!response.ok) throw new Error(`Cannot load ${url}`);
+            const gif = await response.blob();
+            const [still, source] = await Promise.all([createImageBitmap(gif), dataURL(gif)]);
+            try {
+                if (signal.aborted) return;
+                const poster = document.createElement("canvas");
+                poster.width = still.width;
+                poster.height = still.height;
+                poster.getContext("2d").drawImage(still, 0, 0);
+                image.src = poster.toDataURL();
+                animation = source;
+                panel.disabled = false;
+            } finally {
+                still.close();
+            }
+        } catch (error) {
+            if (signal.aborted) return;
+            image.removeAttribute("src");
+            console.error(error);
         }
-        const amount = (1 - Math.cos(Math.PI * elapsed / halfRep)) / 2;
-        drawExercise(canvas, exercise, person, amount);
-    }
-
-    function play() {
-        pendingPreview = false;
-        elapsed = 0;
-        previous = performance.now();
-        icon.setAttribute("d", "M5 5h14v14H5z");
-        button.setAttribute("aria-label", "Stop " + title);
-        timer = setInterval(tick, 1000 / 30);
-    }
-
-    function preview() {
-        if (visible && pendingPreview && !reducedMotion.matches) play();
     }
 
     panel.addEventListener("click", () => {
-        if (timer === null) play();
-        else stop();
+        // Each non-looping GIF already contains three complete repetitions.
+        image.src = animation.replace(";base64,", `;replay=${++replay};base64,`);
     });
-    reducedMotion.addEventListener("change", stop);
-    picker.addEventListener("change", event => {
-        person = event.target.value;
-        stop();
-        pendingPreview = true;
-        preview();
-    });
-    drawExercise(canvas, exercise, person, 0);
-    button.hidden = false;
-    const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.intersectionRatio >= 0.4;
-        preview();
-    }, { threshold: 0.4 });
-    observer.observe(panel);
+    picker.addEventListener("change", event => select(event.target.value));
+    select(picker.querySelector(":checked").value);
 }
 
 document.querySelectorAll(".demo").forEach(demonstration);

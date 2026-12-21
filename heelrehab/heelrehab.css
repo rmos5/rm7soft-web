@@ -70,6 +70,12 @@ legend { float: left; line-height: 56px; padding: 0; margin-right: 16px; font-si
 .exercises { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
 .demo {
     position: relative;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    appearance: none;
     border-radius: 20px;
     display: grid;
     place-items: center;
@@ -77,28 +83,10 @@ legend { float: left; line-height: 56px; padding: 0; margin-right: 16px; font-si
     height: 260px;
     background: var(--mist);
 }
-.demo:has(button:not([hidden])) { cursor: pointer; }
-.demo canvas, .demo noscript img { grid-area: 1 / 1; }
-.demo noscript:has(img) { display: contents; }
-.demo:not([data-exercise="1"]) canvas { max-width: calc(100% - 104px); }
-.demo img, .demo canvas { width: 84%; height: 222px; object-fit: contain; }
+.demo:enabled { cursor: pointer; }
+.demo:focus-visible { outline-color: var(--green); }
+.demo img { max-width: 84%; max-height: 222px; }
 .demo .number { position: absolute; top: 14px; left: 18px; color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
-.demo button {
-    position: absolute;
-    bottom: 14px;
-    right: 14px;
-    border: 0;
-    background: var(--paper);
-    color: #fff;
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    padding: 11px;
-    cursor: pointer;
-}
-.demo button:focus-visible { outline-color: var(--paper); }
-.demo:hover button { background: var(--green); }
-.demo svg { display: block; width: 100%; }
 .exercises h3 { font-size: 1.36rem; line-height: 1.25; margin: 6px 0 10px; text-wrap: balance; }
 .exercises p, .details p, .details li { color: #38564d; }
 .exercises .count { color: var(--green); margin-top: 18px; font-weight: 600; font-size: .9rem; }
@@ -135,8 +123,7 @@ details ul { margin: 0 0 14px; padding-left: 22px; }
     .intro .wrap { gap: 22px; grid-template-columns: 1.35fr 1fr; }
     .exercises { gap: 20px; }
     .demo { height: 210px; }
-    .demo img, .demo canvas { height: 170px; }
-    .demo button { bottom: 8px; right: 8px; }
+    .demo img { max-height: 170px; }
     .demo .number { top: 8px; left: 12px; }
 }
 @media (max-width: 740px) {
@@ -153,7 +140,7 @@ details ul { margin: 0 0 14px; padding-left: 22px; }
     .nav-links { gap: 0 14px; }
     .exercises { gap: 36px; }
     .demo { height: 252px; }
-    .demo img, .demo canvas { height: 220px; max-width: 324px; }
+    .demo img { max-height: 220px; }
     .safety { padding: 18px 14px; gap: 10px; }
     .contact .wrap { gap: 24px; }
     .contact .wrap > div + div { justify-self: start; }
