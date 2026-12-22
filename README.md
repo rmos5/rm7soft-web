@@ -8,6 +8,7 @@ Static website for `rm7soft.com`.
 - `privacy.html` - rm7soft privacy policy
 - `support.html` - rm7soft support page
 - `terms.html` - rm7soft terms of use
+- `playmyplan/` - PlayMyPlan product pages
 - `heelrehab/` - HeelRehab exercise guide, demonstration and privacy policy
 - `framework/` - framework libraries, starter templates and test coverage
 - `assets/` - shared images and CSS
@@ -26,6 +27,21 @@ Use official artwork and verify the exercise descriptions against the app.
 Keep the HeelRehab demonstration video and privacy policy available at their
 existing addresses. Keep the shared advertising file at https://rm7soft.com/app-ads.txt.
 
+## PlayMyPlan
+
+The product page is at https://rm7soft.com/playmyplan/. Use the C3 Cyan icon,
+the Play feature graphic and the tagline “Plan. Routine. Action!”.
+The store artwork and shortcut vectors are exported from the PlayMyPlan project.
+The white arrow with a hollow center opens the player. A solid center starts
+playback. The small repeat arrow uses Font Awesome Free by Fonticons, Inc.
+Keep the accompanying license with the shortcut artwork.
+
+The preview is invite-only. Direct inquiries to support@rm7soft.com until a
+dedicated alias has been verified. Do not reuse a previous product download.
+Keep APKs out of this repository, limit Drive access to approved testers and
+keep signing keys separate. The developer website must continue to serve
+https://rm7soft.com/app-ads.txt at the domain root.
+
 ## Framework
 
 The homepage and https://rm7soft.com/framework/ open a prefilled email request
@@ -39,5 +55,6 @@ live Google services require separate verification.
 ## Website design
 
 Keep the headline and wordmark as live text. The shared navigation links to
-HeelRehab, the framework and support. The footer includes privacy and terms.
+PlayMyPlan, HeelRehab, the framework and support. The footer includes privacy and terms.
 Check the header and footer on narrow screens when changing the navigation.
+Use the shared styles, logo and wave artwork when adding product pages.
