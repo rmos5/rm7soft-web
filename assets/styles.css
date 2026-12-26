@@ -137,6 +137,8 @@ p { margin: 0; }
 .heelrehab-card .text-link, .heelrehab-card .product-label { color: #bdf4ae; }
 .heelrehab-card p:not(.product-label) { color: #cee5db; }
 .heelrehab-card .status-dot { background: #bdf4ae; }
+.shadows-card { background: #182023; border-color: #3b494d; }
+.shadows-card .text-link, .shadows-card .product-label { color: #f3d288; }
 @media (min-width: 901px) {
     .heelrehab-card { grid-template-columns: auto 1fr auto; }
     .heelrehab-card .text-link { grid-column: 3; align-self: center; }

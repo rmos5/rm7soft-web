@@ -1,0 +1,37 @@
+.shadows-page {
+    --paper: #101316;
+    --ink: #f5f4ef;
+    --muted: #c3c6c8;
+    --line: #323a3e;
+    --teal-dark: #f3d288;
+    --coral: #85d9cf;
+}
+
+.shadows-page h1, .shadows-page h2, .shadows-page h3, .shadows-page .eyebrow {
+    letter-spacing: 0;
+}
+
+.shadows-page h1 { font-size: 4.5rem; }
+.shadows-page h2 { font-size: 2rem; }
+.shadows-page .site-header { border-color: var(--line); }
+
+.shadows-hero {
+    background: #0e1016 url("../assets/shadows-icon.png") center top 32px / 600px no-repeat;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+}
+
+.shadows-hero .hero-content { padding-block: 36px 290px; }
+.shadows-hero .lede { color: var(--ink); margin: 12px auto 0; font-size: 1.15rem; }
+.shadows-workflow { padding-top: 40px; }
+.shadows-workflow .steps { margin-top: 28px; color: var(--muted); }
+.shadows-workflow h3 { color: var(--ink); }
+.shadows-page #contact a { color: var(--teal-dark); overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+    .shadows-hero { background-position: center top 78px; background-size: min(390px, 100%) auto; }
+    .shadows-hero .hero-content { padding-block: 24px clamp(155px, 50vw, 215px); }
+    .shadows-page h1 { font-size: 3rem; }
+    .shadows-page h2 { font-size: 1.6rem; }
+    .shadows-workflow { padding-top: 30px; }
+}

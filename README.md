@@ -10,6 +10,7 @@ Static website for `rm7soft.com`.
 - `terms.html` - rm7soft terms of use
 - `playmyplan/` - PlayMyPlan product pages
 - `heelrehab/` - HeelRehab exercise guide, demonstration and privacy policy
+- `shadows/` - Shadows product page and photo tips
 - `framework/` - framework libraries, starter templates and test coverage
 - `assets/` - shared images and CSS
 
