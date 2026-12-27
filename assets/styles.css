@@ -132,7 +132,12 @@ p { margin: 0; }
     border: 1px solid var(--line);
     border-radius: 16px;
 }
-.product-card .text-link { grid-column: 2; }
+.play-badge { display: block; flex: none; }
+.play-badge img { height: auto; }
+.download-actions, .product-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.download-actions { margin: 18px 0 0 -12px; }
+.download-actions .hero-actions { margin: 0 0 0 12px; }
+.product-card .text-link, .product-links { grid-column: 2; }
 .heelrehab-card { margin-top: 22px; background: linear-gradient(120deg, #1e4035, #2b5144); border-color: #548674; }
 .heelrehab-card .text-link, .heelrehab-card .product-label { color: #bdf4ae; }
 .heelrehab-card p:not(.product-label) { color: #cee5db; }
@@ -141,7 +146,8 @@ p { margin: 0; }
 .shadows-card .text-link, .shadows-card .product-label { color: #f3d288; }
 @media (min-width: 901px) {
     .heelrehab-card { grid-template-columns: auto 1fr auto; }
-    .heelrehab-card .text-link { grid-column: 3; align-self: center; }
+    .heelrehab-card .text-link, .product-links { grid-column: 3; align-self: center; }
+    .product-links { flex-direction: column; gap: 0; }
 }
 .product-card h3 { margin-bottom: 14px; }
 .product-card p:not(.product-label) { color: var(--muted); font-size: .95rem; }
@@ -227,7 +233,7 @@ p { margin: 0; }
     .hero-actions, .actions { gap: 10px; }
     .hero-actions .button, .actions .button { flex: 1 1 220px; }
     .product-card { padding: 24px; gap: 18px; grid-template-columns: 1fr; }
-    .product-card .text-link { grid-column: 1; }
+    .product-card .text-link, .product-links { grid-column: 1; }
     .product-card .product-icon { width: 54px; height: 54px; }
     .feature-grid, .info-grid, .shortcut-grid, .product-hero .hero-content { grid-template-columns: 1fr; }
     .product-hero .hero-content { padding-block: 48px; }
